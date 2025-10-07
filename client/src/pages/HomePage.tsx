@@ -24,9 +24,11 @@ export const HomePage = () => {
 	 * Library hooks
 	 */
 	const [engines, isLoadingEngines] = useLoadingPixel<Engine[]>(
+		// TODO: Fetch all models tagged "text-generation"
 		`MyEngines( engineTypes=["MODEL"], metaFilters = [${JSON.stringify({ tag: "text-generation" })}] )`,
 	);
 	const [vectors, isLoadingVectors, loadVectors] = useLoadingPixel<Engine[]>(
+		// TODO: Fetch all vectors tagged for training
 		`MyEngines( engineTypes=["VECTOR"], metaFilters = [${JSON.stringify({ tag: trainingTag })}] )`,
 	);
 	const [isCreatingVector, setIsCreatingVector] = useLoadingState();

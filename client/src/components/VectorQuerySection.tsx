@@ -37,6 +37,7 @@ export const VectorQuerySection = ({
 
 		try {
 			const chunks = await runPixel<{ Content: string }[]>(
+				// TODO: Fetch key points from the selected vector database
 				`VectorDatabaseQuery(engine="${vectorDbId}", command="What are the key points of this document?", limit=3)`,
 			);
 			const contentToSummarize = chunks
@@ -44,7 +45,8 @@ export const VectorQuerySection = ({
 				.join("\n\n");
 
 			const responseObject = await runPixel<{ response: string }>(
-				`LLM2(engine="${modelId}", command=${JSON.stringify(
+				// TODO: prompt LLM to generate an exectutive summary based on chunks from the document
+				`LLM(engine="${modelId}", command=${JSON.stringify(
 					`You are an assistant tasked with summarizing a document. Given the following chunks of text from the document, provide a detailed summary:\n\n${contentToSummarize}`,
 				)});`,
 			);
