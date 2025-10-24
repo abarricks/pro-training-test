@@ -23,14 +23,31 @@ export const HomePage = () => {
 	/**
 	 * Library hooks
 	 */
-	const [engines, isLoadingEngines] = useLoadingPixel<Engine[]>(
-		// TODO: Fetch all models tagged "text-generation"
-		`MyEngines( engineTypes=["MODEL"], metaFilters = [${JSON.stringify({ tag: "text-generation" })}] )`,
-	);
-	const [vectors, isLoadingVectors, loadVectors] = useLoadingPixel<Engine[]>(
-		// TODO: Fetch all vectors tagged for training
-		`MyEngines( engineTypes=["VECTOR"], metaFilters = [${JSON.stringify({ tag: trainingTag })}] )`,
-	);
+
+	/**
+	 * TODO #1: Fetch all models tagged "text-generation"
+	 * 
+	 * Instructions: 
+	 *  - Delete the placeholder line below
+	 *  - Implement 
+	 		const [engines, isLoadingEngines] = useLoadingPixel<Engine[]>(
+				`MyEngines( engineTypes=["MODEL"], metaFilters = [${JSON.stringify({ tag: "text-generation" })}] )`,
+			);
+	 */
+	const [engines, isLoadingEngines] = useLoadingPixel<Engine[]>("", []); // PLACEHOLDER - DELETE THIS LINE
+
+	/**
+	 * TODO #2: Fetch all vectors tagged for training
+	 * 
+	 * Instructions: 
+	 *  - Delete the placeholder line below
+	 *  - Implement 
+			const [vectors, isLoadingVectors, loadVectors] = useLoadingPixel<Engine[]>(
+				`MyEngines( engineTypes=["VECTOR"], metaFilters = [${JSON.stringify({ tag: trainingTag })}] )`,
+			);
+	 */
+	const [vectors, isLoadingVectors, loadVectors] = [[], false, () => {}]; // PLACEHOLDER - DELETE THIS LINE
+
 	const [isCreatingVector, setIsCreatingVector] = useLoadingState();
 	const { runPixel } = useAppContext();
 
@@ -44,6 +61,10 @@ export const HomePage = () => {
 	/**
 	 * Functions
 	 */
+
+	/**
+	 * ACTIVITY CHECK-IN POINT #1: Create Vector
+	*/
 	const createVector = async () => {
 		const loadingKey = setIsCreatingVector(true);
 		try {

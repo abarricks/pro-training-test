@@ -44,9 +44,18 @@ export const VectorFiles = ({ vectorDbId }: VectorFilesProps) => {
 
 		const loadingKey = setIsLoadingFiles(true);
 		try {
-			const newFiles = await runPixel<SemossFile[]>(
-				`ListDocumentsInVectorDatabase(engine=${JSON.stringify(vectorDbId)})`,
-			);
+			/**
+			 * TODO #3: list documents in selected vector database
+			 * 
+			 * INSTRUCTIONS: 
+			 * 	- Delete placeholder line below
+			 * 	- Implement:
+			 	const newFiles = await runPixel<SemossFile[]>(
+					`ListDocumentsInVectorDatabase(engine=${JSON.stringify(vectorDbId)})`,
+				);
+			*/
+			const newFiles = []; // PLACEHOLDER - DELETE THIS LINE
+
 			setIsLoadingFiles(false, loadingKey, () => setFiles(newFiles));
 		} catch {
 			setIsLoadingFiles(false, loadingKey, () => setFiles([]));
@@ -63,12 +72,27 @@ export const VectorFiles = ({ vectorDbId }: VectorFilesProps) => {
 			const uploadedFiles = await actions.upload(newFiles, "");
 			const filePaths = uploadedFiles.map((file) =>
 				file.fileLocation.slice(1),
-			); // Remove leading '/'
-			runAddDocsPixel(
-				`CreateEmbeddingsFromDocuments (engine = ${JSON.stringify(vectorDbId)}, filePaths = ${JSON.stringify(filePaths)});`,
-				afterUpload,
-				afterUpload,
-			);
+			); // Removes leading '/'
+			/**
+			 * TODO #4: create embeddings from uploaded documents
+			 * 
+			 * INSTRUCTIONS:
+			 * 	- Delete placeholder line below
+			 * 	- Implement
+				runAddDocsPixel(
+					`CreateEmbeddingsFromDocuments (engine = ${JSON.stringify(vectorDbId)}, filePaths = ${JSON.stringify(filePaths)});`,
+					afterUpload,
+					afterUpload,
+				);
+			*/
+
+			// PLACEHOLDER - DELETE
+			console.log("Files uploaded but not yet processed into embeddings: ", filePaths);
+			setTimeout(() => {
+				afterUpload();
+				alert("Complete TODO #4 using CreateEmbeddingsFromDocuments pixel to process uploaded filed into vector embeddings.");
+			}, 500);
+			// END PLACEHOLDER
 		} catch {
 			afterUpload();
 		}
@@ -77,11 +101,22 @@ export const VectorFiles = ({ vectorDbId }: VectorFilesProps) => {
 	const deleteFile = async (file: SemossFile) => {
 		const loadingKey = setIsDeletingFile(true);
 		try {
-			await runPixel(
-				`RemoveDocumentFromVectorDatabase(engine=${JSON.stringify(
-					vectorDbId,
-				)}, fileNames=${JSON.stringify([file.fileName])});`,
-			);
+			/**
+			* TODO #5: remove document from vector database
+			* 
+			* INSTRUCTIONS:
+			* 	- Delete placeholder below
+			* 	- Implement: 
+				await runPixel(
+					`RemoveDocumentFromVectorDatabase(engine=${JSON.stringify(
+						vectorDbId,
+					)}, fileNames=${JSON.stringify([file.fileName])});`,
+				);
+			*/
+			// PLACEHOLDER - DELETE
+			console.log("Would delete file:", file.fileName);
+			alert("Complete TODO #4 using RemoveDocumentFromVectorDatabase pixel to enable document deletion.")
+			// END PLACEHOLDER
 			setIsDeletingFile(false, loadingKey, loadFiles);
 		} catch {
 			setIsDeletingFile(false, loadingKey, loadFiles);
